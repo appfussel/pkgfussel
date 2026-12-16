@@ -1,0 +1,159 @@
+/* Toolbar of icon buttons above a list or pane */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.bar button.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border-radius: var(--radius);
+}
+
+.bar button.icon:disabled {
+  color: var(--fg-3);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.bar button.icon.active {
+  background: var(--bg-3);
+  color: var(--fg);
+}
+
+.bar button.with-arrow {
+  position: relative;
+}
+
+.bar button.with-arrow::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 4px;
+  border: 3px solid transparent;
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  transform: rotate(135deg);
+}
+
+.bar-separator {
+  width: 1px;
+  height: 16px;
+  margin: 0 5px;
+  background: var(--border);
+}
+
+/* Search field: an icon and an input without a frame of its own */
+.search,
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-2);
+}
+
+.search input,
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+/* Framed, for a search above a list */
+.search-box {
+  height: 26px;
+  padding: 0 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.search-box:focus-within {
+  border-color: var(--accent);
+}
+
+/* Floating panel: menus, popovers and dropdown lists */
+.popup {
+  position: fixed;
+  z-index: 25;
+  padding: 4px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+ul.popup {
+  margin: 0;
+  list-style: none;
+}
+
+/* Full-width buttons without a frame: menu items and entries of a list */
+.menu button,
+.menu-action,
+.project-entry,
+.welcome-project {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 10px;
+  text-align: left;
+  background: none;
+  border: none;
+}
+
+/* Framed choice in a dialog; `on` when picked */
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    border-color 0.1s,
+    background-color 0.1s;
+}
+
+.choice:hover {
+  border-color: var(--accent);
+}
+
+.choice.on {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* Small uppercase heading of a section */
+.shortcut-group h3,
+.welcome-recent-head h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+/* Chips and badges are labels, not text to select */
+.toolbar-manager,
+.badge,
+.severity-badge,
+.audit-direct,
+.welcome-project-badge,
+.welcome-project-open,
+.chip,
+.list-chip {
+  cursor: default;
+  user-select: none;
+}

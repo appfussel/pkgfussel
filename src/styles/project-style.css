@@ -1,0 +1,135 @@
+/* A project's own look */
+.window-tab.tinted {
+  background-image: radial-gradient(ellipse 110% 260% at 0% 0%, color-mix(in srgb, var(--project-color) 30%, transparent), transparent 80%);
+}
+
+.project-entry.tinted,
+.welcome-project.tinted {
+  background-image: radial-gradient(ellipse 100% 240% at 0% 0%, color-mix(in srgb, var(--project-color) 26%, transparent), transparent 85%);
+}
+
+.project-entry.tinted:hover:not(:disabled),
+.welcome-project.tinted:hover:not(:disabled) {
+  background:
+    radial-gradient(ellipse 100% 240% at 0% 0%, color-mix(in srgb, var(--project-color) 34%, transparent), transparent 85%),
+    var(--hover);
+}
+
+.window-tab.tinted.active {
+  background-image: radial-gradient(ellipse 110% 260% at 0% 0%, color-mix(in srgb, var(--project-color) 48%, transparent), transparent 80%);
+}
+
+.toolbar.tinted {
+  background:
+    radial-gradient(ellipse 60% 260% at 0% 0%, color-mix(in srgb, var(--project-color) 40%, transparent), transparent 70%),
+    var(--bg-2);
+}
+
+.style-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 520px;
+}
+
+.style-preview {
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.style-preview-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.style-preview-text span {
+  font-size: 12px;
+  color: var(--fg-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.style-section h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.style-section p {
+  margin: 2px 0 8px;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.style-row {
+  display: flex;
+  gap: 8px;
+}
+
+.style-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.style-swatch {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+  color: var(--ctp-base);
+  cursor: pointer;
+}
+
+.style-swatch:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.style-swatch.selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.style-swatch.none {
+  color: var(--fg-2);
+  background:
+    repeating-conic-gradient(var(--bg-3) 0 25%, var(--bg) 0 50%) 50% / 10px 10px;
+}
+
+.style-swatch.custom {
+  position: relative;
+  overflow: hidden;
+  background: conic-gradient(var(--ctp-red), var(--ctp-yellow), var(--ctp-green), var(--ctp-sky), var(--ctp-blue), var(--ctp-mauve), var(--ctp-red));
+}
+
+.style-swatch.custom input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.project-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 5px;
+  color: var(--ctp-base);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.project-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

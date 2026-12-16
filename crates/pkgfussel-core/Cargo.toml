@@ -1,0 +1,24 @@
+[package]
+name = "pkgfussel-core"
+description = "Shared types and the Ecosystem trait of pkgfussel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+specta.workspace = true
+thiserror.workspace = true
+dunce.workspace = true
+serde_json = { workspace = true, features = ["preserve_order"] }
+reqwest.workspace = true
+tokio.workspace = true
+semver.workspace = true
+toml_edit = "0.25"
+zip.workspace = true
+roxmltree.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }

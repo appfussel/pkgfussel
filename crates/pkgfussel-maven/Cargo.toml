@@ -1,0 +1,21 @@
+[package]
+name = "pkgfussel-maven"
+description = "Java support of pkgfussel: Maven and Maven Central"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+pkgfussel-core.workspace = true
+roxmltree.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+futures-util.workspace = true
+dirs.workspace = true
+dunce.workspace = true
+base64 = "0.22"
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }

@@ -1,0 +1,256 @@
+.welcome {
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 9vh 24px 32px;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent),
+    var(--bg-2);
+}
+
+.welcome-box {
+  width: min(620px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.welcome-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.welcome-logo {
+  width: 56px;
+  height: 56px;
+}
+
+.welcome-hero h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.welcome-hero p {
+  margin: 2px 0 0;
+  color: var(--fg-2);
+}
+
+.welcome-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.welcome-action {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "icon title"
+    "text text";
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 8px;
+  text-align: left;
+  white-space: normal;
+  padding: 12px 14px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+}
+
+button.welcome-action:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg));
+}
+
+/* The drop target is not a button; it lights up while a folder is dragged over the window. */
+.welcome-drop {
+  border-style: dashed;
+  cursor: default;
+}
+
+.welcome-drop.active {
+  border-style: solid;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+}
+
+.welcome-action-icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.welcome-action-title {
+  grid-area: title;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.welcome-action-text {
+  grid-area: text;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.welcome-recent {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.welcome-recent-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+  border-bottom: 1px solid var(--border);
+  min-height: 40px;
+}
+
+.welcome-recent-head h2 {
+  flex: 1;
+  margin: 0;
+}
+
+.welcome-filter {
+  width: 200px;
+  height: auto;
+  color: var(--fg-3);
+  background: var(--bg-2);
+}
+
+.welcome-filter input {
+  padding: 4px 0;
+}
+
+.welcome-recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  max-height: 46vh;
+  overflow: auto;
+}
+
+.welcome-recent-list li {
+  position: relative;
+}
+
+.welcome-project {
+  gap: 12px;
+  padding: 8px 40px 8px 10px;
+  border-radius: 6px;
+}
+
+.welcome-recent-list li:hover .welcome-project:not(:disabled) {
+  background: var(--hover);
+}
+
+
+.welcome-project-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.welcome-project.missing {
+  opacity: 0.5;
+}
+
+.welcome-project-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.welcome-project-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.welcome-project-open {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 0 5px;
+  border-radius: 3px;
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+}
+
+.welcome-project-path {
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+button.welcome-project-forget {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--fg-3);
+  opacity: 0;
+  transition:
+    opacity 0.1s,
+    color 0.1s,
+    background 0.1s;
+}
+
+button.welcome-project-forget:hover:not(:disabled) {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+}
+
+.welcome-recent-list li:hover .welcome-project-forget,
+.welcome-project-forget:focus-visible {
+  opacity: 1;
+}
+
+.welcome-empty {
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  color: var(--fg-3);
+}
+
+@media (max-width: 640px) {
+  .welcome-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.welcome-keys {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 12px;
+  color: var(--fg-3);
+}

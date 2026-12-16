@@ -1,0 +1,24 @@
+[package]
+name = "pkgfussel-node"
+description = "Node.js support of pkgfussel: npm, pnpm, yarn and bun"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+base64 = "0.22"
+pkgfussel-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true
+globset.workspace = true
+dunce.workspace = true
+tokio.workspace = true
+futures-util.workspace = true
+nodejs-semver.workspace = true
+dirs.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }

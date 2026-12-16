@@ -1,0 +1,8 @@
+[package]
+name = "util"
+version.workspace = true
+edition = "2024"
+description = "Small helpers"
+
+[dependencies]
+serde = { workspace = true }

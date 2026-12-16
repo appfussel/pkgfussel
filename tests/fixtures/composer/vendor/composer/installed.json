@@ -1,0 +1,69 @@
+{
+    "packages": [
+        {
+            "name": "monolog/monolog",
+            "version": "3.5.0",
+            "description": "Sends your logs to files, sockets, inboxes, databases and various web services",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Seldaek/monolog.git",
+                "reference": "c915e2634718dbc8a4a15c61b0e62e7a44e14448"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Seldaek/monolog/zipball/c915e2634718dbc8a4a15c61b0e62e7a44e14448"
+            },
+            "install-path": "../monolog/monolog",
+            "require": {
+                "php": ">=8.1",
+                "psr/log": "^2.0 || ^3.0"
+            },
+            "provide": {
+                "psr/log-implementation": "3.0.0"
+            }
+        },
+        {
+            "name": "psr/log",
+            "version": "3.0.0",
+            "description": "Common interface for logging libraries",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/log.git",
+                "reference": "fe5ea303b0887d5caefd3d431c3e61ad47037001"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-fig/log/zipball/fe5ea303b0887d5caefd3d431c3e61ad47037001"
+            },
+            "install-path": "../psr/log"
+        },
+        {
+            "name": "acme/tools",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/acme/tools.git",
+                "reference": "0000000000000000000000000000000000000000"
+            },
+            "install-path": "../acme/tools",
+            "require": {
+                "psr/log-implementation": "^3.0",
+                "acme/local": "*"
+            }
+        },
+        {
+            "name": "acme/local",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../local",
+                "reference": "0000000000000000000000000000000000000000"
+            },
+            "install-path": "../acme/local"
+        }
+    ],
+    "dev": true,
+    "dev-package-names": [
+        "phpunit/phpunit"
+    ]
+}

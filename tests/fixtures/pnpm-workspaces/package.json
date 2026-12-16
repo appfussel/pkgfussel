@@ -1,0 +1,11 @@
+{
+  "name": "fixture-pnpm-workspaces",
+  "private": true,
+  "packageManager": "pnpm@9.15.0+sha512.0123456789abcdef",
+  "workspaces": [
+    "ignored-by-pnpm/*"
+  ],
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

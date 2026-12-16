@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "pkgfussel",
+  "version": "1.0.0",
+  "identifier": "de.appfussel.pkgfussel",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "pkgfussel",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 900,
+        "minHeight": 560,
+        "decorations": false,
+        "transparent": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDU5OEVEM0ZCQ0M0M0E2RDgKUldUWXBrUE0rOU9PV2NXbUxwTG43dE15eVlLekhadEVReWJ6WlVwNW1kRzRZcEhoaUdJbitFVkcK",
+      "endpoints": [
+        "https://github.com/appfussel/pkgfussel/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}

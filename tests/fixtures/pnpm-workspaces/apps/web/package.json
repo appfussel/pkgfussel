@@ -1,0 +1,8 @@
+{
+  "name": "@demo/web",
+  "version": "1.0.0",
+  "dependencies": {
+    "@demo/ui": "workspace:*",
+    "left-pad": "^1.3.0"
+  }
+}

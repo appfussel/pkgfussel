@@ -1,0 +1,12 @@
+{
+  "name": "fixture-yarn",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "packages/*"
+    ]
+  },
+  "dependencies": {
+    "left-pad": "^1.1.0"
+  }
+}

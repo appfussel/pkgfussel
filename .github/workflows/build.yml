@@ -1,0 +1,198 @@
+name: Build
+
+# Every push to a branch is checked and built once. Pull requests show the results of their head
+# commit, so they do not run again, and merging a release into main does not run at all.
+# Only runs on main save caches: a branch can read main's caches but not those of other branches,
+# and caches saved on every branch push the ones from main out of the 10 GB limit. A weekly run on
+# main keeps them fresh. Tags also publish a release, but only when the checks pass.
+on:
+  push:
+    branches-ignore:
+      - main
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type == 'branch' }}
+
+jobs:
+  # The same checks as in the pull request template.
+  check:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      # src-tauri needs them to compile, even for clippy.
+      - name: Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: check
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm check
+
+      - run: pnpm build
+
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - run: cargo test --workspace
+
+  # Branches build quicker than tags, without LTO. That is enough to see that it builds everywhere.
+  # The weekly run on main fills the caches for both.
+  build:
+    name: build ${{ matrix.platform }} (${{ matrix.flavor }})
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [linux, windows]
+        flavor: ${{ fromJSON(github.ref_type == 'tag' && '["release"]' || github.ref == 'refs/heads/main' && '["quick", "release"]' || '["quick"]') }}
+        include:
+          # The oldest supported Ubuntu, so the AppImage runs on older glibc versions too.
+          - platform: linux
+            os: ubuntu-22.04
+          - platform: windows
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    env:
+      CARGO_PROFILE_RELEASE_LTO: ${{ matrix.flavor == 'quick' && 'false' || 'thin' }}
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: ${{ matrix.flavor == 'quick' && '16' || '1' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Tags also build signed update packages, which the app on Linux installs itself.
+      - name: Version
+        shell: bash
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+            echo '{"bundle":{"createUpdaterArtifacts":true}}' > "$RUNNER_TEMP/updater.json"
+            echo "UPDATER=--config $RUNNER_TEMP/updater.json" >> "$GITHUB_ENV"
+          else
+            echo "VERSION=$(node -p 'require("./src-tauri/tauri.conf.json").version')" >> "$GITHUB_ENV"
+          fi
+
+      - name: Linux dependencies
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf file
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.platform }}-${{ matrix.flavor }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build AppImage
+        if: matrix.platform == 'linux'
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          pnpm tauri build --bundles appimage --config "{\"version\":\"$VERSION\"}" $UPDATER
+          mkdir -p out
+          cp target/release/bundle/appimage/*.AppImage "out/pkgfussel-$VERSION-linux-x86_64.AppImage"
+          if [ -n "$UPDATER" ]; then cp target/release/bundle/appimage/*.AppImage.sig "out/pkgfussel-$VERSION-linux-x86_64.AppImage.sig"; fi
+
+      - name: Build portable exe
+        if: matrix.platform == 'windows'
+        shell: bash
+        run: |
+          pnpm tauri build --no-bundle --config "{\"version\":\"$VERSION\"}"
+          mkdir -p out/pkgfussel
+          cp target/release/pkgfussel.exe out/pkgfussel/
+          cd out && 7z a "pkgfussel-$VERSION-windows-x64-portable.zip" pkgfussel >/dev/null && rm -r pkgfussel
+
+      - uses: actions/upload-artifact@v4
+        if: github.ref_type == 'tag'
+        with:
+          name: pkgfussel-${{ matrix.platform }}
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      # What the app asks for at start: the newest version and where its signed packages are.
+      - name: Update manifest
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME"
+          linux="pkgfussel-$version-linux-x86_64.AppImage"
+          jq -n \
+            --arg version "$version" \
+            --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg linux_url "$base/$linux" --rawfile linux_sig "out/$linux.sig" \
+            '{version: $version, pub_date: $date, platforms: {
+              "linux-x86_64": {url: $linux_url, signature: $linux_sig}}}' > out/latest.json
+          rm out/*.sig
+
+      # The notes for this version, from the changelog.
+      - name: Release notes
+        run: |
+          awk -v version="${GITHUB_REF_NAME#v}" '
+            /^## / { found = ($2 == version); next }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "CHANGELOG.md has no section for ${GITHUB_REF_NAME#v}" >&2
+            exit 1
+          fi
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: pkgfussel ${{ github.ref_name }}
+          files: out/*
+          body_path: release-notes.md

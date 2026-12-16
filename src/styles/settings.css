@@ -1,0 +1,662 @@
+/* Settings */
+.settings-host {
+  position: relative;
+}
+
+.page.settings {
+  padding: 24px 16px 80px;
+  background: var(--bg);
+}
+
+.settings-column {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.settings-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-card h2 svg {
+  color: var(--accent);
+}
+
+.settings-card.folded h2 {
+  border-bottom: none;
+}
+
+.settings-card h2:has(.settings-card-toggle) {
+  padding: 0 12px 0 0;
+}
+
+.settings-card-toggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 12px 10px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  text-align: left;
+}
+
+.settings-card-toggle:hover:not(:disabled) {
+  background: none;
+}
+
+.settings-card-chevron {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  transition: transform 0.15s;
+}
+
+.settings-card-chevron svg {
+  color: var(--fg-3) !important;
+}
+
+.settings-card:not(.folded) .settings-card-chevron {
+  transform: rotate(90deg);
+}
+
+.settings-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 8px 24px;
+  align-items: start;
+  padding: 14px 16px;
+}
+
+.settings-item + .settings-item {
+  border-top: 1px solid var(--border);
+}
+
+.settings-item.stacked {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.settings-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.settings-label > span:first-child {
+  font-weight: 500;
+}
+
+.settings-hint {
+  color: var(--fg-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.settings-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.settings-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-inline input {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-number input {
+  flex: none;
+  width: 80px;
+}
+
+.settings-empty {
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  color: var(--fg-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.settings-projects,
+.shortcut-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.settings-projects li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+.settings-projects li + li,
+.shortcut-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.settings-project-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-project-path {
+  color: var(--fg-3);
+  font-size: 12px;
+}
+
+.settings-savebar {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(720px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+}
+
+/* Theme picker */
+.theme-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 6px;
+  background: var(--bg-2);
+}
+
+.theme-card.active {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+}
+
+.theme-split {
+  display: flex;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.theme-split .theme-preview {
+  flex: 1;
+  border-radius: 0;
+  padding-inline: 4px;
+}
+
+.theme-preview {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 6px;
+  border-radius: 4px;
+  background: var(--ctp-base);
+}
+
+.theme-preview i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.theme-split .theme-preview i {
+  width: 5px;
+  height: 5px;
+}
+
+.settings-control.end {
+  align-items: flex-end;
+}
+
+/* Project settings */
+.project-settings-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 4px;
+}
+
+.project-settings-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.project-settings-path {
+  color: var(--fg-3);
+  font-size: 12px;
+}
+
+.config-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.config-group {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.config-group-label {
+  justify-self: start;
+  margin-top: 9px;
+}
+
+.config-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.config-file {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 170px;
+  padding: 6px 12px 7px;
+  font-weight: 400;
+  text-align: left;
+  color: var(--fg);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.config-file:hover {
+  background: var(--hover);
+}
+
+.config-file.missing {
+  color: var(--fg-2);
+  background: none;
+  border-style: dashed;
+}
+
+.config-file.active {
+  color: var(--fg);
+  background: var(--selected);
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.config-file .mono {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.config-file-section {
+  color: var(--fg-3);
+}
+
+.config-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--fg-3);
+}
+
+/* Lowercase text sits low in its line: the dot follows its middle, not the line's. */
+.config-dot {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1px solid var(--fg-3);
+}
+
+.config-state.exists .config-dot {
+  background: var(--ctp-green);
+  border-color: var(--ctp-green);
+}
+
+.config-state.dirty {
+  color: var(--accent);
+}
+
+.config-state.dirty .config-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.config-about {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.config-editor {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 180px;
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  tab-size: 2;
+}
+
+.config-secret {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--warn);
+}
+
+/* Config files as a form */
+.config-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+}
+
+.config-group {
+  margin: 14px 0 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fg-3);
+}
+
+.config-group:first-child {
+  margin-top: 4px;
+}
+
+.config-form .config-setting {
+  padding-left: 10px;
+  border-left: 2px solid transparent;
+}
+
+/* Set in the file, not the default: marked on the left. */
+.config-form .config-setting.set {
+  border-left-color: var(--accent);
+}
+
+.config-form .config-setting:not(.set) .settings-label > span:first-child {
+  color: var(--fg-2);
+}
+
+.config-key {
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+/* The value and its trash can side by side, the comment below in the same width. */
+.settings-control.config-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 6px;
+}
+
+.config-control > :not(.config-remove) {
+  grid-column: 1;
+}
+
+.config-control .dropdown,
+.config-control .dropdown-button,
+.config-control .list-editor,
+.config-text {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.config-control .dropdown-button {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.config-text {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.config-remove {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  color: var(--fg-3);
+}
+
+.config-remove:hover:not(:disabled) {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+}
+
+.config-comment {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--fg-2);
+  background: transparent;
+  border: 1px dashed var(--border);
+  resize: vertical;
+}
+
+.config-comment:placeholder-shown {
+  border-color: transparent;
+}
+
+.config-setting:hover .config-comment:placeholder-shown,
+.config-comment:focus {
+  border-color: var(--border);
+  font-style: normal;
+}
+
+.config-secret-input {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.config-secret-input input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.config-none {
+  margin: 2px 0 0 12px;
+}
+
+.config-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.config-add input {
+  flex: 1 1 160px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.config-add .dropdown-button {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.list-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.list-editor:focus-within {
+  outline: 1px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.list-editor input {
+  flex: 1 1 80px;
+  min-width: 80px;
+  padding: 2px 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+.list-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 2px 1px 7px;
+  font-size: 12px;
+  background: var(--bg-3);
+  border-radius: 4px;
+}
+
+.list-chip .mono {
+  font-family: var(--mono);
+}
+
+.list-chip button.icon {
+  padding: 2px;
+}
+
+.config-form .mono {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* A setting that only matters while another one is on */
+.settings-item.disabled .settings-label {
+  opacity: 0.55;
+}
+
+.shortcut-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shortcut-group h3 {
+  margin: 0 0 6px;
+}
+
+.shortcut-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 12px;
+}
+
+.shortcut-label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.shortcut-clash {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--warn);
+}
+
+.shortcut-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  min-width: 150px;
+  min-height: 26px;
+  padding: 2px 6px;
+  border-color: transparent;
+  background: none;
+}
+
+.shortcut-key:hover:not(:disabled) {
+  border-color: var(--border);
+}
+
+.shortcut-key.recording {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+}
+
+.shortcut-prompt {
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.shortcut-key.recording .shortcut-prompt {
+  color: var(--accent);
+}
+
+.shortcut-fixed {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 0;
+}

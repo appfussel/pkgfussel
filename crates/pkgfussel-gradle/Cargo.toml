@@ -1,0 +1,21 @@
+[package]
+name = "pkgfussel-gradle"
+description = "Gradle support of pkgfussel: build scripts, version catalogs and the Gradle cache"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+pkgfussel-core.workspace = true
+pkgfussel-maven.workspace = true
+regex = "1"
+serde_json.workspace = true
+toml_edit = "0.25"
+dirs.workspace = true
+dunce.workspace = true
+
+[dev-dependencies]
+dunce.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }

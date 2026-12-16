@@ -1,0 +1,278 @@
+/* Context menu and toasts */
+.context-menu {
+  z-index: 30;
+  min-width: 200px;
+}
+
+.context-menu.scrolls {
+  overflow-y: auto;
+}
+
+/* Why an item is disabled. */
+.menu-reason {
+  margin-left: auto;
+  padding-left: 16px;
+  font-size: 11px;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.menu-icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 16px;
+}
+
+.context-menu .separator {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+.toasts {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 40;
+  max-width: 420px;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px var(--shadow);
+}
+
+.toast.error {
+  border-left-color: var(--danger);
+}
+
+.toast.success {
+  border-left-color: var(--success);
+}
+
+.toast-text {
+  flex: 1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.toast.busy {
+  align-items: center;
+  border-left-color: var(--fg-3);
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 7px;
+  background: var(--bg);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.dropdown-button svg {
+  flex: none;
+  opacity: 0.7;
+  transition: transform 0.12s;
+}
+
+.dropdown-button.open,
+.dropdown-button:focus-visible {
+  outline: 1px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.dropdown-button.open svg {
+  transform: rotate(180deg);
+}
+
+.dropdown-list {
+  overflow-y: auto;
+}
+
+.dropdown-list button {
+  display: inline-block;
+  padding: 3px 8px;
+}
+
+.dropdown-list button:hover {
+  background: var(--bg-3);
+}
+
+.dropdown-list button.selected {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* Command palette */
+.palette-backdrop {
+  place-items: start center;
+  padding-top: 12vh;
+  background: rgb(0 0 0 / 0.3);
+  z-index: 40;
+}
+
+.palette {
+  display: flex;
+  flex-direction: column;
+  width: min(620px, calc(100vw - 40px));
+  max-height: 60vh;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 16px 40px var(--shadow);
+  overflow: hidden;
+}
+
+.palette-search {
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-3);
+}
+
+.palette-search input {
+  font-size: 14px;
+  color: var(--fg);
+}
+
+.palette-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: default;
+}
+
+.palette-item.active {
+  background: var(--selected);
+}
+
+.palette-item.disabled {
+  color: var(--fg-3);
+}
+
+.palette-icon {
+  display: inline-flex;
+  width: 14px;
+  flex: none;
+  color: var(--fg-2);
+}
+
+.palette-label {
+  min-width: 0;
+}
+
+.palette-reason {
+  min-width: 0;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.palette-group {
+  margin-left: auto;
+  flex: none;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.palette-keys {
+  display: inline-flex;
+  gap: 2px;
+  flex: none;
+}
+
+.palette-empty {
+  margin: 0;
+  padding: 14px;
+  color: var(--fg-3);
+  text-align: center;
+}
+
+/* The project menu of a window tab */
+.project-popover {
+  width: 460px;
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+  padding: 5px;
+}
+
+.menu-action {
+  gap: 10px;
+  padding: 6px 10px;
+  font-size: 13.5px;
+}
+
+.menu-separator {
+  height: 1px;
+  background: var(--border);
+  margin: 5px 0;
+}
+
+.menu-section {
+  padding: 6px 10px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-3);
+}
+
+.project-entry {
+  gap: 10px;
+  padding: 7px 10px;
+  white-space: normal;
+}
+
+.project-entry.current {
+  cursor: default;
+}
+
+.project-entry.missing {
+  opacity: 0.5;
+}
+
+.project-entry-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.project-entry-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+}
+
+.project-entry-path {
+  color: var(--fg-2);
+  font-size: 12px;
+}

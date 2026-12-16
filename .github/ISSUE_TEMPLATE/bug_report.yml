@@ -1,0 +1,61 @@
+name: Bug
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead? Screenshots help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can I reproduce it?
+      description: Steps, the error message, the output of the Console, the manifest or build file if you can share it.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        The latest log file, from *Settings → Logs → Show Log Folder*. Especially after a crash.
+        Check it first: it can contain paths and package names of your projects.
+        - Linux: `~/.local/share/de.appfussel.pkgfussel/logs`
+        - Windows: `%LOCALAPPDATA%\de.appfussel.pkgfussel\logs`
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: pkgfussel version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: ecosystem
+    attributes:
+      label: Package manager
+      multiple: true
+      options:
+        - npm
+        - pnpm
+        - yarn
+        - bun
+        - Cargo
+        - Composer
+        - Maven
+        - Gradle
+  - type: input
+    id: manager
+    attributes:
+      label: Package manager version
+      description: Output of e.g. `pnpm --version` or `./gradlew --version`
+      placeholder: "10.12.1"
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - Linux (AppImage)
+        - Windows
