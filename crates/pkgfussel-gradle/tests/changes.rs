@@ -132,8 +132,11 @@ fn versions_change_where_they_are_written() {
             ],
         )
         .unwrap();
-    // The catalog, gradle.properties and the script, each written once.
-    assert_eq!(steps.iter().filter(|s| matches!(s, Step::WriteFile { .. })).count(), 3);
+    // The catalog, gradle.properties and the script, each written once. With Gradle installed an
+    // init script outside the project is written too.
+    let written =
+        steps.iter().filter(|s| matches!(s, Step::WriteFile { file, .. } if Path::new(file).starts_with(&root)));
+    assert_eq!(written.count(), 3);
     apply(steps);
     let catalog = read(&root, "gradle/libs.versions.toml");
     assert!(catalog.contains("ktor = \"3.6.2\"\n"));
