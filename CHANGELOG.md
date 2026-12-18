@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.0
+
+- new look, shared with gitfussel: theme, window frame and components now come from
+  [uifussel](https://github.com/appfussel/uifussel), so both apps look and behave the same
+- the window controls have a title bar of their own above the tabs, so the window can always be dragged
+- tabs look like a browser's: separate rounded buttons, dragged to change their order, and with "Show Icon Only" a
+  tab shrinks to its icon; one menu on right click has everything for a tab
+- the views are icon bars at the left and right edge, with badges and, switchable in the settings, their names
+  below the icons
+- the Console opens from the status bar at the bottom, and so do the Project Settings
+- the project's color fades from the top left corner over the toolbar and the left icon bar
+- Info page next to Settings: version, license, credits and every shipped package with its license
+- light theme: darker icons in the icon bars, lighter buttons and filled counts on buttons
+- severity "info" is blue everywhere
+- the package manager chips in the toolbar have an edge, readable on any project color
+- Kotlin projects are an ecosystem of their own with their own icon: Gradle or Maven builds with a Kotlin plugin
+- Patch, Minor and Major are one block without lines between them
+
 ## 1.0.0
 
 - the keyboard reaches everything: Shift twice or Ctrl+Shift+A finds any action, Alt+1, 2 and 3 show the packages,
