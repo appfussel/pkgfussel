@@ -1,5 +1,6 @@
 <script lang="ts" module>
   import type { EcosystemKind } from "../lib/api";
+  import { isJvm } from "../lib/projects";
 
   export type RangeKind = "exact" | "patch" | "minor" | "atLeast" | "any";
 
@@ -10,10 +11,11 @@
     rust: { exact: "=", patch: "~", minor: "", atLeast: ">=", any: "" },
     php: { exact: "", patch: "~", minor: "^", atLeast: ">=", any: "" },
     java: { exact: "", patch: "", minor: "", atLeast: "", any: "" },
+    kotlin: { exact: "", patch: "", minor: "", atLeast: "", any: "" },
   };
   /** The range of `kind` from `version` on, written the way the ecosystem writes it. */
   export function writeRange(ecosystem: EcosystemKind, kind: RangeKind, version: string): string {
-    if (ecosystem !== "java") return kind === "any" ? "*" : `${PREFIXES[ecosystem][kind]}${version}`;
+    if (!isJvm(ecosystem)) return kind === "any" ? "*" : `${PREFIXES[ecosystem][kind]}${version}`;
     // Maven: a plain version is taken as it is, anything else is an interval.
     const [major, minor] = version.split(/[.-]/).map((p) => Number(p) || 0);
     switch (kind) {
@@ -75,7 +77,7 @@
   function initial(declared: string, fallback: string | null, ecosystem: EcosystemKind): { kind: RangeKind; parts: [string, string, string]; pre: Pre } {
     const text = declared.trim();
     if (text === "*" || text === "" || text === "x" || text === "latest") return { kind: "any", ...split(fallback) };
-    const maven = ecosystem === "java" ? /^\[\s*(\d+(?:\.\d+)*)\s*,\s*(\d+(?:\.\d+)*)?\s*\)$/.exec(text) : null;
+    const maven = isJvm(ecosystem) ? /^\[\s*(\d+(?:\.\d+)*)\s*,\s*(\d+(?:\.\d+)*)?\s*\)$/.exec(text) : null;
     if (maven) {
       const from = maven[1].split(".");
       const parts: [string, string, string] = [from[0], from[1] ?? "0", from[2] ?? "0"];
@@ -103,8 +105,8 @@
 </script>
 
 <script lang="ts">
-  import Dropdown from "../components/Dropdown.svelte";
-  import Modal from "../components/Modal.svelte";
+  import Dropdown from "uifussel/components/Dropdown.svelte";
+  import Modal from "uifussel/components/Modal.svelte";
   import PackageName from "../components/PackageName.svelte";
   import VersionInput from "../components/VersionInput.svelte";
   import type { Package, PackageStatus } from "../lib/api";

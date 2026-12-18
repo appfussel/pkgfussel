@@ -2,7 +2,7 @@
   import type { DependencyGraph, Severity } from "../lib/api";
   import { closure } from "../lib/graph";
   import { AuditIcon, ChevronDown, ChevronRight } from "../lib/icons";
-  import Icon from "./Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import Self from "./DependencyTree.svelte";
 
   let {

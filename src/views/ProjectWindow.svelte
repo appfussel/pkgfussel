@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Console from "../components/Console.svelte";
-  import Icon from "../components/Icon.svelte";
+  import ActivityBar, { type ActivityItem } from "uifussel/components/ActivityBar.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import ProjectAvatar from "../components/ProjectAvatar.svelte";
-  import RefreshButton from "../components/RefreshButton.svelte";
-  import Split from "../components/Split.svelte";
-  import { AuditIcon, ConsoleIcon, ECOSYSTEM_ICONS, LockIcon, PackageIcon, PlusIcon, ProjectSettingsIcon, SizesIcon, WorkspacesIcon } from "../lib/icons";
+  import RefreshButton from "uifussel/components/RefreshButton.svelte";
+  import Split from "uifussel/components/Split.svelte";
+  import { AuditIcon, ECOSYSTEM_ICONS, LockIcon, PackageIcon, PlusIcon, ProjectSettingsIcon, SizesIcon, WorkspacesIcon } from "../lib/icons";
   import { addPackage } from "../lib/actions";
   import { usePalette } from "../lib/palette.svelte";
   import { provideProject, useProject, type ProjectState } from "../lib/project.svelte";
@@ -26,7 +26,6 @@
   const project = useProject();
 
   useShortcut("refresh", () => project.refresh(true));
-  useShortcut("console", () => (project.showConsole = !project.showConsole));
   useShortcut("projectSettings", () => project.show("settings"));
   useShortcut("packages", () => project.show("packages"));
   useShortcut("sizes", () => project.show("sizes"));
@@ -50,7 +49,46 @@
       run: () => ensureTrusted(project),
     },
   ]);
-  const ECOSYSTEM_NAMES = { node: "Node", rust: "Rust", php: "PHP", java: "Java" } as const;
+  const ECOSYSTEM_NAMES = { node: "Node", rust: "Rust", php: "PHP", java: "Java", kotlin: "Kotlin" } as const;
+
+  const ecosystemItems = $derived(
+    project.project.ecosystems.map((e): ActivityItem => {
+      const updates = project.updatesByEcosystem.get(e.kind);
+      return {
+        id: e.kind,
+        icon: ECOSYSTEM_ICONS[e.kind],
+        label: ECOSYSTEM_NAMES[e.kind],
+        badge: updates === undefined ? "…" : updates || undefined,
+        badgeClass: updates === undefined ? "muted" : undefined,
+        badgeTitle:
+          updates === undefined
+            ? "Counting the updates of all workspaces…"
+            : `${updates} ${updates === 1 ? "package has" : "packages have"} a newer release, in all workspaces`,
+      };
+    }),
+  );
+  const viewItems = $derived.by((): ActivityItem[] => {
+    const worst = project.vulnerable[0]?.severity;
+    return [
+      { id: "packages", icon: PackageIcon, label: "Packages", title: shortcuts.title("Packages", "packages") },
+      { id: "sizes", icon: SizesIcon, label: "Sizes", title: shortcuts.title("Sizes", "sizes") },
+      {
+        id: "audit",
+        icon: AuditIcon,
+        label: "Audit",
+        title: shortcuts.title("Audit", "audit"),
+        badge: project.vulnerable.length || undefined,
+        // The severity class only sets --severity; its badge look is for lists, not for the icon bar.
+        badgeClass: worst && `severity-${worst}`,
+        badgeColor: worst && "var(--severity)",
+        badgeTitle: worst && `Installed packages with known vulnerabilities, the worst ${worst}`,
+      },
+    ];
+  });
+  const showEcosystem = (kind: string) => {
+    project.ecosystem = kind as typeof project.ecosystem;
+    project.refresh();
+  };
   usePalette(() =>
     project.project.ecosystems.length > 1
       ? project.project.ecosystems.map((e) => ({
@@ -97,8 +135,8 @@
   {/if}
 {/snippet}
 
-<div class="project-window">
-  <header class="toolbar" class:tinted={!!color} style:--project-color={color || null}>
+<div class="project-window" class:project-tinted={!!color} style:--project-color={color || null}>
+  <header class="toolbar">
     <span class="toolbar-project" title={project.root}>
       <ProjectAvatar name={project.project.name} path={project.root} size={20} />
       <strong class="ellipsis">{project.project.name}</strong>
@@ -124,62 +162,10 @@
       busy={project.loading || project.checking}
       title={shortcuts.title("Read the project and ask the registry again", "refresh")}
     />
-    <button class="icon" class:active={project.showConsole} title={shortcuts.title("Console", "console")} onclick={() => (project.showConsole = !project.showConsole)}>
-      <Icon of={ConsoleIcon} />
-    </button>
   </header>
-  <nav class="tabs">
-    {#each project.project.ecosystems as e (e.kind)}
-      {@const updates = project.updatesByEcosystem.get(e.kind)}
-      <button class={e.kind === project.ecosystem ? "tab active" : "tab"} onclick={() => {
-          project.ecosystem = e.kind;
-          project.refresh();
-        }}>
-        <Icon of={ECOSYSTEM_ICONS[e.kind]} size={14} />
-        {ECOSYSTEM_NAMES[e.kind]}
-        {#if updates === undefined}
-          <span class="badge muted" title="Counting the updates of all workspaces…">…</span>
-        {:else}
-          <span
-            class="badge"
-            class:muted={updates === 0}
-            title={updates === 0
-              ? "Everything is up to date, in all workspaces"
-              : `${updates} ${updates === 1 ? "package has" : "packages have"} a newer release, in all workspaces`}
-          >
-            {updates}
-          </span>
-        {/if}
-      </button>
-    {/each}
-    <span class="spacer"></span>
-    <button class={project.view === "packages" ? "tab active" : "tab"} title={shortcuts.title("Packages", "packages")} onclick={() => project.show("packages")}>
-      <Icon of={PackageIcon} size={14} /> Packages
-    </button>
-    <button class={project.view === "sizes" ? "tab active" : "tab"} title={shortcuts.title("Sizes", "sizes")} onclick={() => project.show("sizes")}>
-      <Icon of={SizesIcon} size={14} /> Sizes
-    </button>
-    <button class={project.view === "audit" ? "tab active" : "tab"} title={shortcuts.title("Audit", "audit")} onclick={() => project.show("audit")}>
-      <Icon of={AuditIcon} size={14} /> Audit
-      {#if project.vulnerable.length}
-        {@const worst = project.vulnerable[0].severity}
-        <span class="badge severity-badge severity-{worst}" title="Installed packages with known vulnerabilities, the worst {worst}">{project.vulnerable.length}</span>
-      {/if}
-    </button>
-    <button
-      class={project.view === "settings" ? "tab active" : "tab"}
-      title={shortcuts.title("Project Settings", "projectSettings")}
-      onclick={() => project.show("settings")}
-    >
-      <Icon of={ProjectSettingsIcon} size={14} /> Project Settings
-    </button>
-  </nav>
-  {#if project.showConsole}
-    <Split id="console" dir="column" initial={220} min={80} sizeSecond>
-      {#snippet first()}<main class="pane">{@render packages()}</main>{/snippet}
-      {#snippet second()}<Console onClose={() => (project.showConsole = false)} />{/snippet}
-    </Split>
-  {:else}
-    <main class="pane">{@render packages()}</main>
-  {/if}
+  <div class="with-bars">
+    <ActivityBar side="left" items={ecosystemItems} active={project.ecosystem} onSelect={showEcosystem} ariaLabel="Ecosystems" />
+    <main class="pane bars-content">{@render packages()}</main>
+    <ActivityBar side="right" items={viewItems} active={project.view} onSelect={(id) => project.show(id as typeof project.view)} ariaLabel="Views" />
+  </div>
 </div>

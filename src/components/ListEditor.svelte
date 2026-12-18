@@ -1,6 +1,6 @@
 <script lang="ts">
   import { CloseIcon } from "../lib/icons";
-  import Icon from "./Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
 
   /** A short list of texts as chips: × takes one out, Enter in the field adds one. */
   let {

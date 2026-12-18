@@ -1,13 +1,14 @@
 <script lang="ts">
-  import EmptyState from "../components/EmptyState.svelte";
+  import EmptyState from "uifussel/components/EmptyState.svelte";
   import { selectedInView } from "../lib/inView";
-  import Icon from "../components/Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import PackageName from "../components/PackageName.svelte";
   import { coveredBy, platformColor, platformLabel, platformsOf } from "../lib/platforms";
-  import Split from "../components/Split.svelte";
+  import Split from "uifussel/components/Split.svelte";
   import { addPackage, changeRange, changeable, installAll, plannedUpdates, removePackages, setVersion, updateAll } from "../lib/actions";
   import type { Package, Section } from "../lib/api";
-  import { contextMenu } from "../lib/contextMenu.svelte";
+  import { isJvm } from "../lib/projects";
+  import { contextMenu } from "uifussel/lib/contextMenu.svelte";
   import {
     CheckIcon,
     ChevronDown,
@@ -32,7 +33,7 @@
   import { packageKey, useProject } from "../lib/project.svelte";
   import { explainRange, rangeTag } from "../lib/ranges";
   import { shortcuts, useShortcut } from "../lib/shortcuts.svelte";
-  import { stored } from "../lib/stored.svelte";
+  import { stored } from "uifussel/lib/stored.svelte";
   import { UPDATE_LABELS, registryName } from "../lib/versions";
   import { SEVERITY_LABELS } from "../lib/graph";
   import DetailsPane from "./DetailsPane.svelte";
@@ -83,8 +84,8 @@
     { id: "dependencies", label: "Runtime", hint: "needed at runtime", icon: PackageIcon },
     {
       id: "devDependencies",
-      label: project.ecosystem === "java" ? "Test" : "Development",
-      hint: { node: "for building and tests only", rust: "for tests, examples and benchmarks", php: "for development and tests only", java: "for tests only" }[project.ecosystem],
+      label: isJvm(project.ecosystem) ? "Test" : "Development",
+      hint: { node: "for building and tests only", rust: "for tests, examples and benchmarks", php: "for development and tests only", java: "for tests only", kotlin: "for tests only" }[project.ecosystem],
       icon: DevIcon,
     },
     {
@@ -95,7 +96,7 @@
     },
     project.manager === "gradle"
       ? { id: "peerDependencies", label: "Compile only", hint: "for compiling; the runtime brings these", icon: PeerIcon }
-      : project.ecosystem === "java"
+      : isJvm(project.ecosystem)
       ? { id: "peerDependencies", label: "Provided", hint: "the runtime or container brings these", icon: PeerIcon }
       : { id: "peerDependencies", label: "Peer", hint: "the project using it brings these", icon: PeerIcon },
     {
@@ -104,7 +105,7 @@
       hint:
         project.ecosystem === "rust"
           ? "only with the feature that turns them on"
-          : project.ecosystem === "java"
+          : isJvm(project.ecosystem)
             ? "not passed on to projects using this one"
             : "installed where they work",
       icon: OptionalIcon,
@@ -186,7 +187,7 @@
   /** A note next to the name; where a package comes from is the range column's tag. Gradle looks a
    * plugin up by its marker, which is no alias. */
   const origin = (p: Package): string | null =>
-    p.source.type === "registry" && p.source.name !== p.name && project.ecosystem !== "java" ? `alias of ${p.source.name}` : null;
+    p.source.type === "registry" && p.source.name !== p.name && !isJvm(project.ecosystem) ? `alias of ${p.source.name}` : null;
 
   /** The second line of an override: where it applies instead of what the package is. */
   const scope = (p: Package): string | null => {
@@ -239,7 +240,7 @@
     { scope: "major", label: "Major", title: "Apply all updates, major ones included" },
   ] as const;
 
-  const manifest = $derived(project.manager === "gradle" ? "build script" : { node: "package.json", rust: "Cargo.toml", php: "composer.json", java: "pom.xml" }[project.ecosystem]);
+  const manifest = $derived(project.manager === "gradle" ? "build script" : { node: "package.json", rust: "Cargo.toml", php: "composer.json", java: "pom.xml", kotlin: "pom.xml" }[project.ecosystem]);
 
   /** Bar lengths on a root scale, so a dependency with few packages still shows. */
   const mostPulled = $derived(Math.max(1, ...[...project.pullsIn.values()].map((x) => x.total)));
@@ -277,7 +278,7 @@
   {@const beyond = s?.latest && s.update !== "none" && s.latest !== inRange ? s.latest : null}
   <!-- Only the newest the range allows; a newer one outside it gets a warning next to it. An exact
        version allows no other, so there the newest is the update. -->
-  {@const exact = tag.kind === "exact" || (project.ecosystem === "java" && FIXED_VERSION.test(p.declared))}
+  {@const exact = tag.kind === "exact" || (isJvm(project.ecosystem) && FIXED_VERSION.test(p.declared))}
   {@const outside = !exact && beyond && s?.latest !== s?.wanted ? beyond : null}
   {@const update = inRange ?? (beyond && !outside ? beyond : null)}
   {@const pulls = project.pullsIn.get(packageKey(p))}

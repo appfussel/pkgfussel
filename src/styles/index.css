@@ -1,12 +1,9 @@
 @import "./base.css";
 @import "./components.css";
 @import "./welcome.css";
-@import "./window.css";
 @import "./layout.css";
-@import "./console.css";
 @import "./dialogs.css";
 @import "./settings.css";
 @import "./menus.css";
-@import "./split.css";
 @import "./project.css";
 @import "./project-style.css";

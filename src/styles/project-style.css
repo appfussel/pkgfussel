@@ -1,8 +1,4 @@
 /* A project's own look */
-.window-tab.tinted {
-  background-image: radial-gradient(ellipse 110% 260% at 0% 0%, color-mix(in srgb, var(--project-color) 30%, transparent), transparent 80%);
-}
-
 .project-entry.tinted,
 .welcome-project.tinted {
   background-image: radial-gradient(ellipse 100% 240% at 0% 0%, color-mix(in srgb, var(--project-color) 26%, transparent), transparent 85%);
@@ -13,16 +9,6 @@
   background:
     radial-gradient(ellipse 100% 240% at 0% 0%, color-mix(in srgb, var(--project-color) 34%, transparent), transparent 85%),
     var(--hover);
-}
-
-.window-tab.tinted.active {
-  background-image: radial-gradient(ellipse 110% 260% at 0% 0%, color-mix(in srgb, var(--project-color) 48%, transparent), transparent 80%);
-}
-
-.toolbar.tinted {
-  background:
-    radial-gradient(ellipse 60% 260% at 0% 0%, color-mix(in srgb, var(--project-color) 40%, transparent), transparent 70%),
-    var(--bg-2);
 }
 
 .style-editor {

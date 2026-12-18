@@ -4,10 +4,10 @@
   import { api, baseName, type EcosystemInfo, type RecentProject } from "../lib/api";
   import { app } from "../lib/app.svelte";
   import { CloseIcon, ECOSYSTEM_ICONS, OpenFolderIcon, OpenTabIcon } from "../lib/icons";
-  import { popupOpened } from "../lib/popup";
+  import { popupOpened } from "uifussel/lib/popup";
   import { managerLabel, shortPath } from "../lib/projects";
   import { tabs, type ProjectTab } from "../lib/tabs.svelte";
-  import Icon from "./Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import ProjectAvatar from "./ProjectAvatar.svelte";
 
   /** The project menu of a window tab: open a folder, or switch the tab to a recent project. */

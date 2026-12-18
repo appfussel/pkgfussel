@@ -1,16 +1,17 @@
 <script lang="ts">
-  import EmptyState from "../components/EmptyState.svelte";
+  import EmptyState from "uifussel/components/EmptyState.svelte";
   import PackageName from "../components/PackageName.svelte";
-  import RefreshButton from "../components/RefreshButton.svelte";
+  import RefreshButton from "uifussel/components/RefreshButton.svelte";
   import Treemap, { type TreeNode } from "../components/Treemap.svelte";
   import type { DirectSize } from "../lib/api";
+  import { isJvm } from "../lib/projects";
   import { formatBytes } from "../lib/format";
-  import Icon from "../components/Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import { installAll } from "../lib/actions";
   import { DownloadIcon, SizesIcon, WarnIcon } from "../lib/icons";
   import { selectedInView } from "../lib/inView";
   import { packageKey, useProject } from "../lib/project.svelte";
-  import { stored } from "../lib/stored.svelte";
+  import { stored } from "uifussel/lib/stored.svelte";
 
   /** What the dependencies of the picked workspace take: a sortable list and a treemap. */
   const project = useProject();
@@ -23,15 +24,15 @@
   let descending = $state(true);
 
   const OWN_HINT = $derived(
-    {
-      node: "The package's own files, without anything it brings in (the unpacked size from the registry)",
-      rust: "The crate's own unpacked sources, without anything it brings in",
-      php: "The package's own folder in vendor, without anything it brings in",
-      java:
-        project.manager === "gradle"
-          ? "The artifact's jar in the Gradle cache, without anything it brings in"
-          : "The artifact's jar in the local repository, without anything it brings in",
-    }[project.ecosystem],
+    isJvm(project.ecosystem)
+      ? project.manager === "gradle"
+        ? "The artifact's jar in the Gradle cache, without anything it brings in"
+        : "The artifact's jar in the local repository, without anything it brings in"
+      : {
+          node: "The package's own files, without anything it brings in (the unpacked size from the registry)",
+          rust: "The crate's own unpacked sources, without anything it brings in",
+          php: "The package's own folder in vendor, without anything it brings in",
+        }[project.ecosystem as "node" | "rust" | "php"],
   );
 
   /** Own: what the registry tells, or the folder alone when it does not. */
@@ -191,7 +192,7 @@
           {#each others as p (p.section + p.name)}
             <tr class="muted">
               <td><PackageName name={p.name} /></td>
-              <td colspan="3" class="small-text">{p.linked ? "linked workspace or folder, not measured" : project.ecosystem === "java" ? "not downloaded" : "not installed"}</td>
+              <td colspan="3" class="small-text">{p.linked ? "linked workspace or folder, not measured" : isJvm(project.ecosystem) ? "not downloaded" : "not installed"}</td>
             </tr>
           {/each}
         </tbody>

@@ -1,17 +1,19 @@
 <script lang="ts">
-  import { contextMenu } from "../lib/contextMenu.svelte";
-  import { CloseIcon, CopyIcon, FolderIcon, GearIcon, HomeIcon, PlusIcon, ProjectSettingsIcon } from "../lib/icons";
-  import { tabs, type ProjectTab } from "../lib/tabs.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
+  import WindowTabs from "uifussel/components/WindowTabs.svelte";
+  import { contextMenu } from "uifussel/lib/contextMenu.svelte";
   import { app } from "../lib/app.svelte";
-  import Icon from "./Icon.svelte";
+  import { CloseIcon, CopyIcon, FolderIcon, HomeIcon, PlusIcon, ProjectSettingsIcon, ShowIcon } from "../lib/icons";
+  import { shortcuts } from "../lib/shortcuts.svelte";
+  import { tabs, type ProjectTab } from "../lib/tabs.svelte";
   import ProjectAvatar from "./ProjectAvatar.svelte";
   import ProjectMenu from "./ProjectMenu.svelte";
 
-  /** The open projects as tabs above the window; middle click closes one, its icon switches its project. */
+  /** The open projects as tabs below the title bar; right click has everything a tab can do. */
   let menu = $state<{ tab: ProjectTab; x: number; y: number } | null>(null);
 
   function showMenu(tab: ProjectTab, el: HTMLElement) {
-    const r = el.closest(".window-tab")!.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
     tabs.select(tab);
     menu = { tab, x: Math.max(4, Math.min(r.left, window.innerWidth - 464)), y: r.bottom + 4 };
   }
@@ -35,6 +37,12 @@
           tab.state?.show("settings");
         },
       },
+      {
+        label: tab.iconOnly ? "Show Name" : "Show Icon Only",
+        icon: ShowIcon,
+        disabled: !tab.state && "No project",
+        run: () => tabs.setIconOnly(tab, !tab.iconOnly),
+      },
       { label: "New Tab", icon: PlusIcon, run: () => tabs.add() },
       { label: "Copy Path", icon: CopyIcon, disabled: !root && "No project", run: () => root && navigator.clipboard.writeText(root) },
       "separator",
@@ -45,43 +53,26 @@
   };
 </script>
 
-<nav class="window-tabs" aria-label="Open projects">
-  {#each tabs.list as tab (tab.key)}
-    {@const state = tab.state}
-    <div
-      class="window-tab{tab === tabs.active && !tabs.settings ? ' active' : ''}"
-      class:tinted={!!colorOf(tab)}
-      style:--project-color={colorOf(tab) || null}
-      role="tab"
-      tabindex="-1"
-      aria-selected={tab === tabs.active}
-      title={state?.root ?? "Start screen"}
-      onmousedown={(e) => e.button === 0 && tabs.select(tab)}
-      onauxclick={(e) => e.button === 1 && tabs.close(tab)}
-      onkeydown={(e) => e.key === "Enter" && tabs.select(tab)}
-      oncontextmenu={(e) => tabMenu(e, tab)}
-    >
-      <button
-        class="window-tab-icon{menu?.tab === tab ? ' active' : ''}"
-        title="Change project"
-        onmousedown={(e) => e.stopPropagation()}
-        onclick={(e) => (menu?.tab === tab ? (menu = null) : showMenu(tab, e.currentTarget))}
-      >
-        {#if state}<ProjectAvatar name={state.project.name} path={state.root} size={16} />{:else}<Icon of={HomeIcon} size={14} />{/if}
-      </button>
-      <span class="ellipsis window-tab-name">{state?.project.name ?? "New Tab"}</span>
-      <button class="window-tab-close" title="Close Tab (Ctrl+W)" onmousedown={(e) => e.stopPropagation()} onclick={() => tabs.close(tab)}>
-        <Icon of={CloseIcon} />
-      </button>
-    </div>
-  {/each}
-  <button class="icon window-tab-add" title="New Tab (Ctrl+T)" onclick={() => tabs.add()}><Icon of={PlusIcon} /></button>
-  <span class="spacer"></span>
-  <button class="window-settings{tabs.settings ? ' active' : ''}" title="Settings (Ctrl+,)" onclick={() => (tabs.settings = !tabs.settings)}>
-    <Icon of={GearIcon} size={14} />
-    Settings
-  </button>
-</nav>
+<WindowTabs
+  tabs={tabs.list}
+  active={tabs.page ? null : tabs.active}
+  key={(tab) => tab.key}
+  label={(tab) => tab.state?.project.name ?? "New Tab"}
+  tooltip={(tab) => tab.state?.root ?? "Start screen"}
+  color={colorOf}
+  iconOnly={(tab) => tab.iconOnly}
+  onSelect={(tab) => tabs.select(tab)}
+  onClose={(tab) => tabs.close(tab)}
+  onMove={(tab, to) => tabs.move(tab, to)}
+  onMenu={tabMenu}
+  onAdd={() => tabs.add()}
+  addTitle={shortcuts.title("New Tab", "newTab")}
+  closeTitle={shortcuts.title("Close Tab", "closeTab")}
+>
+  {#snippet icon(tab)}
+    {#if tab.state}<ProjectAvatar name={tab.state.project.name} path={tab.state.root} size={16} />{:else}<Icon of={HomeIcon} size={14} />{/if}
+  {/snippet}
+</WindowTabs>
 {#if menu}
   {#key menu}
     <ProjectMenu tab={menu.tab} x={menu.x} y={menu.y} onClose={() => (menu = null)} />

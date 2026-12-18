@@ -27,8 +27,8 @@
   import { isSecret, known, registriesOf, sameKey, settingsFor, type Setting } from "../lib/configSettings";
   import type { ConfigFile, PackageManager } from "../lib/api";
   import { HideIcon, PlusIcon, RemoveIcon, ShowIcon } from "../lib/icons";
-  import Dropdown from "./Dropdown.svelte";
-  import Icon from "./Icon.svelte";
+  import Dropdown from "uifussel/components/Dropdown.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import ListEditor from "./ListEditor.svelte";
 
   /** The settings of one config file as a form; every change is written at once through `onSet`. */

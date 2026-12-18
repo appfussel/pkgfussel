@@ -194,8 +194,24 @@ impl Ecosystem for GradleEcosystem {
     }
 }
 
-/// Java projects: Maven where there is a pom.xml, Gradle otherwise.
+/// Java projects: Maven where there is a pom.xml, Gradle otherwise. A project that uses Kotlin is
+/// detected as [`EcosystemKind::Kotlin`] and handled the same way.
 pub struct JavaEcosystem;
+
+/// Whether the build at `root` uses Kotlin: the Kotlin Maven plugin, or a Kotlin Gradle plugin in a
+/// settings or build script of the build or in its version catalog.
+fn uses_kotlin(root: &Path) -> bool {
+    let read = |path: &Path| std::fs::read_to_string(path).unwrap_or_default();
+    if root.join("pom.xml").is_file() {
+        return read(&root.join("pom.xml")).contains("kotlin-maven-plugin");
+    }
+    let plugin = regex::Regex::new(r#"org\.jetbrains\.kotlin|\bkotlin\s*\(\s*""#).expect("valid pattern");
+    let mut files: Vec<PathBuf> = project::first(root, &project::SETTINGS).into_iter().collect();
+    files.push(root.join("gradle/libs.versions.toml"));
+    let dirs = project::workspaces(root).map(|w| w.into_iter().map(|w| PathBuf::from(w.dir)).collect());
+    files.extend(dirs.unwrap_or_else(|_| vec![root.to_path_buf()]).iter().filter_map(|d| project::first(d, &project::BUILD)));
+    files.iter().any(|f| plugin.is_match(&read(f)))
+}
 
 /// The root of the build the workspace is in: the opened one, or `buildSrc` or an included build in it.
 fn build(workspace: &Workspace) -> PathBuf {
@@ -212,7 +228,11 @@ fn of(workspace: &Workspace) -> &'static dyn Ecosystem {
 
 impl Ecosystem for JavaEcosystem {
     fn detect(&self, root: &Path) -> Result<Option<EcosystemInfo>> {
-        at(root).detect(root)
+        let Some(mut info) = at(root).detect(root)? else { return Ok(None) };
+        if uses_kotlin(root) {
+            info.kind = EcosystemKind::Kotlin;
+        }
+        Ok(Some(info))
     }
 
     fn workspaces(&self, root: &Path) -> Result<Vec<Workspace>> {

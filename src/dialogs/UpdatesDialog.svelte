@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Modal from "../components/Modal.svelte";
+  import Modal from "uifussel/components/Modal.svelte";
   import PackageName from "../components/PackageName.svelte";
   import type { PlannedChange } from "../lib/actions";
-  import Icon from "../components/Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import { WarnIcon } from "../lib/icons";
   import { UPDATE_LABELS } from "../lib/versions";
 

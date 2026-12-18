@@ -16,9 +16,9 @@ fn ensure_trusted(state: &AppState, root: &str) -> Result<()> {
     }
 }
 
-/// The JDK chosen for a Java project in its settings.
+/// The JDK chosen for a Java or Kotlin project in its settings.
 fn java_home(state: &AppState, kind: EcosystemKind, root: &str) -> Option<String> {
-    (kind == EcosystemKind::Java).then(|| state.settings().project_java.get(root).cloned()).flatten()
+    matches!(kind, EcosystemKind::Java | EcosystemKind::Kotlin).then(|| state.settings().project_java.get(root).cloned()).flatten()
 }
 
 /// Runs the commands on `java`, over the one the ecosystem picked.

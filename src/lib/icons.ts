@@ -1,72 +1,50 @@
+import { CheckIcon, ChevronDown, ChevronRight, CloseIcon, ConsoleIcon, CopyIcon, GearIcon, HomeIcon, InfoIcon, MaximizeIcon, MinusIcon, PlusIcon, ProjectSettingsIcon, RefreshIcon } from "uifussel/lib/icons";
 import {
   Keyboard,
+  Cog,
+  Coffee,
   Undo2,
   ArrowUpCircle,
   Braces,
-  Coffee,
   Boxes,
   ChartArea,
-  Check,
   FileCog,
-  SlidersHorizontal,
   CircleDashed,
   Replace,
-  ChevronDown as LucideChevronDown,
-  ChevronRight as LucideChevronRight,
-  Copy,
   Eye,
   EyeOff,
   Folder,
   FolderOpen,
   Handshake,
   HardDriveDownload,
-  House,
   Link,
   Lock,
-  Minus,
   NotebookText,
   Package,
   Palette,
   PencilLine,
-  Plus,
-  RefreshCw,
   Search,
-  Settings,
   ShieldAlert,
   ShieldCheck,
   Network,
-  Square,
   Trash2,
   Wrench,
   Hammer,
   Hexagon,
-  Cog,
   SquareArrowOutUpRight,
-  SquareTerminal,
   TriangleAlert,
-  X,
-  type LucideIcon,
 } from "@lucide/svelte";
+import KotlinIcon from "../components/icons/KotlinIcon.svelte";
 
-export type IconType = LucideIcon;
+export type { IconType } from "uifussel/lib/icons";
+export { CheckIcon, ChevronDown, ChevronRight, CloseIcon, ConsoleIcon, CopyIcon, GearIcon, HomeIcon, InfoIcon, MaximizeIcon, MinusIcon, PlusIcon, ProjectSettingsIcon, RefreshIcon };
 
-export const PlusIcon = Plus;
-export const MinusIcon = Minus;
-export const HomeIcon = House;
 export const FolderIcon = Folder;
 export const OpenFolderIcon = FolderOpen;
 /** Open something in a new tab. */
 export const OpenTabIcon = SquareArrowOutUpRight;
-export const ChevronDown = LucideChevronDown;
-export const ChevronRight = LucideChevronRight;
 export const SearchIcon = Search;
 export const ThemeIcon = Palette;
-export const RefreshIcon = RefreshCw;
-export const GearIcon = Settings;
-export const CopyIcon = Copy;
-export const MaximizeIcon = Square;
-export const CloseIcon = X;
-export const ConsoleIcon = SquareTerminal;
 export const TrustIcon = ShieldCheck;
 /** Restricted mode: package manager commands are blocked. */
 export const LockIcon = Lock;
@@ -82,11 +60,9 @@ export const RemoveIcon = Trash2;
 export const SizesIcon = ChartArea;
 export const AuditIcon = ShieldAlert;
 export const DependenciesIcon = Network;
-export const CheckIcon = Check;
 export const ShowIcon = Eye;
 export const HideIcon = EyeOff;
 export const ConfigIcon = FileCog;
-export const ProjectSettingsIcon = SlidersHorizontal;
 export const EditIcon = PencilLine;
 export const DevIcon = Wrench;
 export const BuildIcon = Hammer;
@@ -94,11 +70,9 @@ export const NodeIcon = Hexagon;
 export const RustIcon = Cog;
 export const PhpIcon = Braces;
 export const JavaIcon = Coffee;
-export const ECOSYSTEM_ICONS = { node: NodeIcon, rust: RustIcon, php: PhpIcon, java: JavaIcon } as const;
+export { KotlinIcon };
+export const ECOSYSTEM_ICONS = { node: NodeIcon, rust: RustIcon, php: PhpIcon, java: JavaIcon, kotlin: KotlinIcon } as const;
 export const PeerIcon = Handshake;
 export const OptionalIcon = CircleDashed;
 export const OverrideIcon = Replace;
 export const DownloadIcon = HardDriveDownload;
-
-/** Icons drawn smaller than 16px unless a size is given. */
-export const defaultSizes = new Map<IconType, number>([[ChevronDown, 12], [ChevronRight, 12], [CloseIcon, 10]]);

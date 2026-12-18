@@ -12,6 +12,6 @@ pub fn of(kind: EcosystemKind) -> &'static dyn Ecosystem {
         EcosystemKind::Node => &NodeEcosystem,
         EcosystemKind::Rust => &CargoEcosystem,
         EcosystemKind::Php => &ComposerEcosystem,
-        EcosystemKind::Java => &JavaEcosystem,
+        EcosystemKind::Java | EcosystemKind::Kotlin => &JavaEcosystem,
     }
 }

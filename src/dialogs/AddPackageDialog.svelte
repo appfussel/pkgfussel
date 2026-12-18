@@ -1,5 +1,6 @@
 <script lang="ts" module>
   import type { EcosystemKind, PackageManager, Section } from "../lib/api";
+  import { isJvm } from "../lib/projects";
 
   /** What the dialog asks for: a package, the section it goes in, its range and, in a multiplatform
    * project, its platforms. */
@@ -10,6 +11,7 @@
     rust: ["dependencies", "devDependencies", "buildDependencies", "optionalDependencies"],
     php: ["dependencies", "devDependencies"],
     java: ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"],
+    kotlin: ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"],
   };
   const GRADLE_SECTIONS: readonly Section[] = ["dependencies", "devDependencies", "peerDependencies"];
   const SECTION_LABELS: Record<Section, string> = {
@@ -27,9 +29,9 @@
 </script>
 
 <script lang="ts">
-  import Dropdown from "../components/Dropdown.svelte";
-  import Icon from "../components/Icon.svelte";
-  import Modal from "../components/Modal.svelte";
+  import Dropdown from "uifussel/components/Dropdown.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
+  import Modal from "uifussel/components/Modal.svelte";
   import PackageName from "../components/PackageName.svelte";
   import { api, errorMessage, type Package, type PackageDetails, type Platform, type SearchHit } from "../lib/api";
   import { SearchIcon, WarnIcon } from "../lib/icons";
@@ -139,7 +141,7 @@
 
   const kinds = KINDS.filter((k) => k !== "any");
   const label = (s: Section) =>
-    s === "peerDependencies" && manager === "gradle" ? "Compile only" : s === "peerDependencies" && ecosystem === "java" ? "Provided" : SECTION_LABELS[s];
+    s === "peerDependencies" && manager === "gradle" ? "Compile only" : s === "peerDependencies" && isJvm(ecosystem) ? "Provided" : SECTION_LABELS[s];
   const range = $derived(version ? writeRange(ecosystem, kind, version.replace(/^v(?=\d)/, "")) : null);
   const explained = $derived(range ? explainRange(range, { type: "registry", name: picked?.name ?? "", range }, ecosystem) : null);
   const already = $derived(picked ? declared.filter((p) => p.name === picked!.name) : []);
@@ -169,7 +171,7 @@
       <input
         bind:this={searchInput}
         autofocus
-        placeholder={ecosystem === "rust" ? "Search crates.io" : ecosystem === "php" ? "Search Packagist" : ecosystem === "java" ? "Search Maven Central" : "Search the registry"}
+        placeholder={ecosystem === "rust" ? "Search crates.io" : ecosystem === "php" ? "Search Packagist" : isJvm(ecosystem) ? "Search Maven Central" : "Search the registry"}
         aria-label="Search"
         spellcheck="false"
         autocomplete="off"

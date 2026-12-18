@@ -1,8 +1,8 @@
 <script lang="ts">
   import { openUrl } from "@tauri-apps/plugin-opener";
-  import EmptyState from "../components/EmptyState.svelte";
-  import Icon from "../components/Icon.svelte";
-  import RefreshButton from "../components/RefreshButton.svelte";
+  import EmptyState from "uifussel/components/EmptyState.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
+  import RefreshButton from "uifussel/components/RefreshButton.svelte";
   import type { Section, Severity } from "../lib/api";
   import { SEVERITIES, SEVERITY_LABELS, worse } from "../lib/graph";
   import { changeable, setVersion } from "../lib/actions";
@@ -10,7 +10,7 @@
   import { selectedInView } from "../lib/inView";
   import { useProject } from "../lib/project.svelte";
   import { useShortcut } from "../lib/shortcuts.svelte";
-  import { stored } from "../lib/stored.svelte";
+  import { stored } from "uifussel/lib/stored.svelte";
 
   const project = useProject();
 

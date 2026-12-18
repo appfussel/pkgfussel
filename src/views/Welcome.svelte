@@ -1,11 +1,11 @@
 <script lang="ts">
   import { open } from "@tauri-apps/plugin-dialog";
-  import Icon from "../components/Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import ProjectAvatar from "../components/ProjectAvatar.svelte";
   import logo from "../../src-tauri/icons/icon.svg";
   import { api, baseName, type RecentProject } from "../lib/api";
   import { app } from "../lib/app.svelte";
-  import { contextMenu } from "../lib/contextMenu.svelte";
+  import { contextMenu } from "uifussel/lib/contextMenu.svelte";
   import { CloseIcon, CopyIcon, FolderIcon, OpenFolderIcon, OpenTabIcon, SearchIcon, WorkspacesIcon } from "../lib/icons";
   import { managerLabel, shortPath } from "../lib/projects";
   import { shortcuts } from "../lib/shortcuts.svelte";

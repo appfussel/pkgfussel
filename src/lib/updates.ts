@@ -4,9 +4,9 @@ import { relaunch } from "@tauri-apps/plugin-process";
 import { check } from "@tauri-apps/plugin-updater";
 import { app } from "./app.svelte";
 import { errorMessage } from "./api";
-import { stored } from "./stored.svelte";
+import { stored } from "uifussel/lib/stored.svelte";
 
-const REPO = "https://github.com/appfussel/pkgfussel";
+export const REPO = "https://github.com/appfussel/pkgfussel";
 const LATEST = "https://api.github.com/repos/appfussel/pkgfussel/releases/latest";
 
 /** The portable Windows build cannot replace itself, so there it only links to the download. */

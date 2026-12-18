@@ -4,8 +4,8 @@
   import { api, errorMessage, type JavaChoice, type Jdk } from "../lib/api";
   import { app } from "../lib/app.svelte";
   import { OpenFolderIcon, WarnIcon } from "../lib/icons";
-  import Dropdown from "./Dropdown.svelte";
-  import Icon from "./Icon.svelte";
+  import Dropdown from "uifussel/components/Dropdown.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
 
   let { root }: { root: string } = $props();
 

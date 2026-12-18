@@ -12,12 +12,14 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 1px 7px;
+  padding: 0 6px;
+  /* Edge and a mostly solid fill: the chip stays readable on any project color behind the toolbar */
+  border: 1px solid color-mix(in srgb, var(--chip) 55%, transparent);
   border-radius: 8px;
   font-family: var(--mono);
   font-size: 11.5px;
   color: var(--chip);
-  background: color-mix(in srgb, var(--chip) 14%, transparent);
+  background: color-mix(in srgb, var(--chip) 14%, color-mix(in srgb, var(--bg-2) 75%, transparent));
   white-space: nowrap;
 }
 
@@ -35,6 +37,10 @@
 
 .toolbar-manager.java {
   --chip: var(--ctp-red);
+}
+
+.toolbar-manager.kotlin {
+  --chip: var(--ctp-mauve);
 }
 
 button.toolbar-restricted {
@@ -55,7 +61,7 @@ button.toolbar-restricted {
   background: var(--selected);
 }
 
-.project-window > .pane,
+.project-window .bars-content,
 .project-window .split-child > .pane {
   height: 100%;
 }
@@ -1176,10 +1182,14 @@ button.toolbar-restricted {
   border-radius: 0;
 }
 
-/* Cancels the gap, so the three touch with one border between them. */
+/* Cancels the gap, so the three touch as one block with no line between them. */
 .update-button + .update-button {
   margin-left: -8px;
   border-left-width: 0;
+}
+
+.update-button:not(:last-of-type) {
+  border-right-color: transparent;
 }
 
 .update-button:first-of-type {
@@ -1216,6 +1226,12 @@ button.toolbar-restricted {
 .update-button:disabled .update-count {
   color: var(--fg-3);
   background: var(--bg-3);
+}
+
+/* Latte's colors are too pale as text on a light button: filled, with light text, they stand out */
+:root[data-theme="latte"] .update-button:not(:disabled) .update-count {
+  color: var(--ctp-base);
+  background: var(--update);
 }
 
 /* What a dependency brings in */
@@ -1272,7 +1288,7 @@ button.toolbar-restricted {
 }
 
 .severity-info {
-  --severity: var(--fg-3);
+  --severity: var(--ctp-blue);
 }
 
 .package-risk {
@@ -1458,6 +1474,11 @@ button.toolbar-restricted {
 .severity-toggle.off .severity-count {
   color: var(--fg-3);
   background: var(--bg-3);
+}
+
+:root[data-theme="latte"] .severity-toggle:not(.off) .severity-count {
+  color: var(--ctp-base);
+  background: var(--severity);
 }
 
 .audit-problems {

@@ -1,15 +1,17 @@
 use serde::{Deserialize, Serialize};
 use specta::Type;
 
-/// A kind of project the app knows; one implementation of [`crate::Ecosystem`] each.
+/// A kind of project the app knows; one implementation of [`crate::Ecosystem`] each, Kotlin sharing Java's.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub enum EcosystemKind {
     Node,
     Rust,
     Php,
-    /// Java and the other JVM languages, built with Maven.
+    /// Java and the other JVM languages, built with Maven or Gradle.
     Java,
+    /// A JVM project that uses Kotlin; built and handled like [`EcosystemKind::Java`].
+    Kotlin,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Type)]

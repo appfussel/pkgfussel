@@ -11,7 +11,7 @@
   import { hierarchy, treemap, treemapSquarify, type HierarchyRectangularNode } from "d3-hierarchy";
   import { formatBytes } from "../lib/format";
   import { ChevronRight } from "../lib/icons";
-  import Icon from "./Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
 
   /** A zoomable treemap: two levels at a time, a click goes into a group, the breadcrumb out again. */
   let { root }: { root: TreeNode } = $props();

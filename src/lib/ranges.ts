@@ -1,4 +1,5 @@
 import type { EcosystemKind, Source } from "./api";
+import { isJvm } from "./projects";
 
 /** What a declared range lets the package manager install: a few words, and the exact bounds. */
 export type RangeExplanation = { short: string; long: string };
@@ -189,14 +190,14 @@ export function explainRange(declared: string, source: Source, kind: EcosystemKi
     return { short: "another registry", long: `from the registry named in Cargo.toml, not from crates.io: ${declared}` };
   }
   if (kind === "rust" && source.type === "registry") source = { ...source, range: fromCargo(source.range) };
-  if (kind === "java" && source.type === "catalog") {
+  if (isJvm(kind) && source.type === "catalog") {
     if (source.catalog.endsWith(".toml")) return { short: "version from the catalog", long: `${declared || "the version"} is set in gradle/${source.catalog}` };
     if (source.catalog === "the Kotlin plugin") return { short: "Kotlin's version", long: `${declared} is the version of the Kotlin plugin, which Kotlin's own libraries follow` };
     return source.catalog
       ? { short: "managed version", long: `${declared || "the version"} comes from the dependency management of ${source.catalog}` }
       : { short: "managed version", long: "no version here and none found in a parent, BOM or platform on disk" };
   }
-  if (kind === "java" && source.type === "registry") source = { ...source, range: fromMaven(source.range) };
+  if (isJvm(kind) && source.type === "registry") source = { ...source, range: fromMaven(source.range) };
   switch (source.type) {
     case "workspace":
       return { short: "workspace of this project", long: "linked to the workspace of the same name in this project, never from the registry" };

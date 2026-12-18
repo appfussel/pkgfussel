@@ -3,8 +3,10 @@ import AddPackageDialog, { type Addition } from "../dialogs/AddPackageDialog.sve
 import RangeDialog from "../dialogs/RangeDialog.svelte";
 import UpdatesDialog from "../dialogs/UpdatesDialog.svelte";
 import { api, type AppError, type Change, type Package, type PackageStatus, type ProcessEvent, type UpdateKind } from "./api";
+import { isJvm } from "./projects";
 import { app } from "./app.svelte";
-import { dialogs } from "./dialogs.svelte";
+import { dialogs } from "uifussel/lib/dialogs.svelte";
+import { shell } from "uifussel/lib/shell.svelte";
 import type { ProjectState } from "./project.svelte";
 import { ensureTrusted } from "./trust";
 import { registryName } from "./versions";
@@ -41,7 +43,7 @@ async function runCommands(
     }
   };
   project.running = true;
-  project.showConsole = true;
+  shell.console = true;
   app.onCancel = () => running !== null && api.cancelProcess(running);
   try {
     const ok = await app.run(label, () => call(events).then(() => true), { quiet: isCancelled });
@@ -120,7 +122,7 @@ export async function removePackages(project: ProjectState, packages: Package[])
   if (!workspace || packages.length === 0) return;
   const names = packages.map((p) => p.name);
   const what = names.length === 1 ? names[0] : `${names.length} packages`;
-  const from = project.manager === "gradle" ? `the build script of ${workspace.name}` : project.ecosystem === "java" ? `the pom.xml of ${workspace.name}` : `${workspace.name} and from ${{ node: "node_modules", rust: "Cargo.lock", php: "vendor" }[project.ecosystem]}`;
+  const from = project.manager === "gradle" ? `the build script of ${workspace.name}` : isJvm(project.ecosystem) ? `the pom.xml of ${workspace.name}` : `${workspace.name} and from ${{ node: "node_modules", rust: "Cargo.lock", php: "vendor" }[project.ecosystem as "node" | "rust" | "php"]}`;
   const sure = await dialogs.confirm(`Remove ${what}?`, `${names.join(", ")} will be removed from ${from}.`, "Remove", true);
   if (!sure) return;
   await runCommands(project, `Remove ${what}`, `Removed ${what}`, (events) =>

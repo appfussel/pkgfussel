@@ -6,16 +6,16 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import ConfigForm from "../components/ConfigForm.svelte";
-  import Icon from "../components/Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import JavaPicker from "../components/JavaPicker.svelte";
   import ProjectStyleEditor from "../components/ProjectStyleEditor.svelte";
-  import SettingsCard from "../components/SettingsCard.svelte";
+  import SettingsCard from "uifussel/components/SettingsCard.svelte";
   import { api, errorMessage, type ConfigFile, type ConfigValue, type EcosystemKind } from "../lib/api";
   import { app } from "../lib/app.svelte";
-  import { dialogs } from "../lib/dialogs.svelte";
+  import { dialogs } from "uifussel/lib/dialogs.svelte";
   import { ConfigIcon, ECOSYSTEM_ICONS, JavaIcon, LockIcon, ThemeIcon, TrustIcon, WarnIcon } from "../lib/icons";
   import { useProject } from "../lib/project.svelte";
-  import { managerLabel } from "../lib/projects";
+  import { isJvm, managerLabel } from "../lib/projects";
   import { tabs } from "../lib/tabs.svelte";
   import { ensureTrusted } from "../lib/trust";
 
@@ -34,10 +34,10 @@
   let kinds = $state<Record<string, EcosystemKind>>({});
   const kindOf = (f: ConfigFile) => kinds[f.name] ?? project.ecosystem;
   const ecosystems = project.project.ecosystems;
-  const USER_FILES: Record<EcosystemKind, string> = { node: "~/.npmrc", rust: "~/.cargo/config.toml", php: "~/.config/composer/config.json", java: "~/.m2/settings.xml" };
+  const USER_FILES: Record<EcosystemKind, string> = { node: "~/.npmrc", rust: "~/.cargo/config.toml", php: "~/.config/composer/config.json", java: "~/.m2/settings.xml", kotlin: "~/.m2/settings.xml" };
   // Maven does not merge: a settings.xml given with --settings stands in for the user's. Gradle
   // reads both, and the user's gradle.properties wins.
-  const userFiles = $derived(ecosystems.filter((e) => e.kind !== "java").map((e) => USER_FILES[e.kind]));
+  const userFiles = $derived(ecosystems.filter((e) => !isJvm(e.kind)).map((e) => USER_FILES[e.kind]));
   const maven = ecosystems.some((e) => e.packageManager === "maven");
   const gradle = ecosystems.some((e) => e.packageManager === "gradle");
   let filesError = $state<string | null>(null);
@@ -276,7 +276,7 @@
         {/if}
       </SettingsCard>
 
-      {#if ecosystems.some((e) => e.kind === "java")}
+      {#if ecosystems.some((e) => isJvm(e.kind))}
         <SettingsCard id="project-java" title="Java" icon={JavaIcon}>
           <JavaPicker {root} />
         </SettingsCard>

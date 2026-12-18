@@ -13,7 +13,7 @@
   import { api, type ProjectStyle } from "../lib/api";
   import { app } from "../lib/app.svelte";
   import { CheckIcon, CloseIcon, FolderIcon } from "../lib/icons";
-  import Icon from "./Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import ProjectAvatar from "./ProjectAvatar.svelte";
 
   /** Picture, avatar background and project color of one project; reports every change. */

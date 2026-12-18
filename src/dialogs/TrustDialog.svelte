@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Modal from "../components/Modal.svelte";
+  import Modal from "uifussel/components/Modal.svelte";
 
   let { root, onClose }: { root: string; onClose: (trusted: boolean) => void } = $props();
 </script>

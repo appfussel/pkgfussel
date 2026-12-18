@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Icon from "../components/Icon.svelte";
-  import SettingsCard from "../components/SettingsCard.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
+  import SettingsCard from "uifussel/components/SettingsCard.svelte";
   import ShortcutEditor from "../components/ShortcutEditor.svelte";
   import { api, baseName } from "../lib/api";
   import { app } from "../lib/app.svelte";
@@ -10,7 +10,8 @@
   import { canInstall, checkForUpdates } from "../lib/updates";
   import { shortPath } from "../lib/projects";
   import { tabs } from "../lib/tabs.svelte";
-  import { FLAVORS, setTheme, storedTheme, type Theme } from "../lib/theme";
+  import { shell } from "uifussel/lib/shell.svelte";
+  import { FLAVORS, setTheme, storedTheme, type Theme } from "uifussel/lib/theme";
 
   let theme = $state<Theme>(storedTheme());
 
@@ -114,6 +115,15 @@
             {#each [...FLAVORS, { id: "system" as const, name: "System" }] as f (f.id)}
               {@render themeCard(f.id, f.name, theme === f.id, pickTheme)}
             {/each}
+          </div>
+        </div>
+        <div class="settings-item">
+          <label class="settings-label" for="settings-bar-labels">
+            <span>Names under the bar icons</span>
+            <span class="settings-hint">Shows the name of each view below its icon in the bars at the sides; without them the bars are narrower.</span>
+          </label>
+          <div class="settings-control end">
+            <input id="settings-bar-labels" type="checkbox" bind:checked={shell.barLabels} />
           </div>
         </div>
       </SettingsCard>

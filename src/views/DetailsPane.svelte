@@ -1,7 +1,7 @@
 <script lang="ts">
   import { openUrl } from "@tauri-apps/plugin-opener";
-  import EmptyState from "../components/EmptyState.svelte";
-  import Icon from "../components/Icon.svelte";
+  import EmptyState from "uifussel/components/EmptyState.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import PackageName from "../components/PackageName.svelte";
   import { api, errorMessage, type Package, type PackageDetails, type PackageStatus, type ReleaseNotes } from "../lib/api";
   import { AuditIcon, CloseIcon, DependenciesIcon, LinkIcon, NotesIcon, PackageIcon, UpdateIcon, WarnIcon } from "../lib/icons";

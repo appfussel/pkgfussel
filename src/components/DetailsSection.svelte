@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import { stored } from "../lib/stored.svelte";
+  import { stored } from "uifussel/lib/stored.svelte";
 
   /** Shared by every package, so a closed section stays closed while browsing. */
   const closed = stored<string[]>("details.closed", []);
@@ -8,7 +8,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { ChevronDown, ChevronRight } from "../lib/icons";
-  import Icon from "./Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
 
   let { id, head, children }: { id: string; head: Snippet; children: Snippet } = $props();
 

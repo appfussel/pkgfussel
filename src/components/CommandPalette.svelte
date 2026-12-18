@@ -1,12 +1,12 @@
 <script lang="ts">
   import { tick, untrack } from "svelte";
-  import Icon from "./Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import { baseName } from "../lib/api";
   import { app } from "../lib/app.svelte";
   import { FolderIcon, SearchIcon } from "../lib/icons";
   import { palette, type PaletteItem } from "../lib/palette.svelte";
   import { keysOf, shortcuts, SHORTCUTS, type ShortcutId } from "../lib/shortcuts.svelte";
-  import { stored } from "../lib/stored.svelte";
+  import { stored } from "uifussel/lib/stored.svelte";
   import { tabs } from "../lib/tabs.svelte";
 
   /** Every action of the window and the shown project, found by typing. */
@@ -23,7 +23,7 @@
   const key = (i: PaletteItem) => `${i.group}\u0000${i.label}`;
 
   async function gather() {
-    const state = tabs.settings ? null : tabs.active.state;
+    const state = tabs.page ? null : tabs.active.state;
     const commands: PaletteItem[] = SHORTCUTS.filter((s) => s.id !== "palette").flatMap((s) => {
       const run = command(s.id);
       return run ? [{ label: s.label, group: s.group, keys: shortcuts.get(s.id) || undefined, run }] : [];

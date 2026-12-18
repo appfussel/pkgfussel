@@ -112,3 +112,29 @@ fn a_pom_makes_it_maven() {
     write(dir.path(), &[("pom.xml", "<project><artifactId>x</artifactId></project>"), ("build.gradle", "")]);
     assert_eq!(JavaEcosystem.detect(dir.path()).unwrap().unwrap().package_manager, PackageManager::Maven);
 }
+
+#[test]
+fn kotlin_builds() {
+    use pkgfussel_core::EcosystemKind;
+    let kind = |files: &[(&str, &str)]| {
+        let dir = tempfile::tempdir().unwrap();
+        write(dir.path(), files);
+        JavaEcosystem.detect(dir.path()).unwrap().unwrap().kind
+    };
+    assert_eq!(kind(&[("build.gradle.kts", "plugins {\n    java\n}\n")]), EcosystemKind::Java);
+    assert_eq!(kind(&[("build.gradle.kts", "plugins {\n    kotlin(\"jvm\") version \"2.2.0\"\n}\n")]), EcosystemKind::Kotlin);
+    assert_eq!(
+        kind(&[
+            ("settings.gradle.kts", "include(\":shared\")\n"),
+            ("build.gradle.kts", "plugins {\n    alias(libs.plugins.kmp) apply false\n}\n"),
+            ("shared/build.gradle.kts", "plugins {\n    alias(libs.plugins.kmp)\n}\n"),
+            ("gradle/libs.versions.toml", "[plugins]\nkmp = { id = \"org.jetbrains.kotlin.multiplatform\", version = \"2.2.0\" }\n"),
+        ]),
+        EcosystemKind::Kotlin
+    );
+    assert_eq!(kind(&[("pom.xml", "<project><artifactId>a</artifactId></project>")]), EcosystemKind::Java);
+    assert_eq!(
+        kind(&[("pom.xml", "<project><artifactId>a</artifactId><build><plugins><plugin><artifactId>kotlin-maven-plugin</artifactId></plugin></plugins></build></project>")]),
+        EcosystemKind::Kotlin
+    );
+}

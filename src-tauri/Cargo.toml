@@ -1,6 +1,6 @@
 [package]
 name = "pkgfussel"
-description = "A small desktop client for package managers"
+description = "A fusselige package manager."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

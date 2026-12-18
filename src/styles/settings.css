@@ -3,120 +3,6 @@
   position: relative;
 }
 
-.page.settings {
-  padding: 24px 16px 80px;
-  background: var(--bg);
-}
-
-.settings-column {
-  max-width: 720px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.settings-card {
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
-.settings-card h2 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 12px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  border-bottom: 1px solid var(--border);
-}
-
-.settings-card h2 svg {
-  color: var(--accent);
-}
-
-.settings-card.folded h2 {
-  border-bottom: none;
-}
-
-.settings-card h2:has(.settings-card-toggle) {
-  padding: 0 12px 0 0;
-}
-
-.settings-card-toggle {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 16px 12px 10px;
-  border: none;
-  border-radius: 8px;
-  background: none;
-  font: inherit;
-  text-align: left;
-}
-
-.settings-card-toggle:hover:not(:disabled) {
-  background: none;
-}
-
-.settings-card-chevron {
-  display: grid;
-  place-items: center;
-  width: 14px;
-  transition: transform 0.15s;
-}
-
-.settings-card-chevron svg {
-  color: var(--fg-3) !important;
-}
-
-.settings-card:not(.folded) .settings-card-chevron {
-  transform: rotate(90deg);
-}
-
-.settings-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 8px 24px;
-  align-items: start;
-  padding: 14px 16px;
-}
-
-.settings-item + .settings-item {
-  border-top: 1px solid var(--border);
-}
-
-.settings-item.stacked {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-}
-
-.settings-label {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.settings-label > span:first-child {
-  font-weight: 500;
-}
-
-.settings-hint {
-  color: var(--fg-3);
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-.settings-control {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
 .settings-inline {
   display: flex;
   align-items: center;
@@ -243,10 +129,6 @@
 .theme-split .theme-preview i {
   width: 5px;
   height: 5px;
-}
-
-.settings-control.end {
-  align-items: flex-end;
 }
 
 /* Project settings */

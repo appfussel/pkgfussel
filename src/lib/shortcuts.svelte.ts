@@ -1,6 +1,6 @@
 import { onMount } from "svelte";
 import { useProject } from "./project.svelte";
-import { stored } from "./stored.svelte";
+import { stored } from "uifussel/lib/stored.svelte";
 
 /** A key combination like `Ctrl+Shift+F`: modifiers in the order Ctrl, Alt, Shift, then the key. */
 export type Combo = string;

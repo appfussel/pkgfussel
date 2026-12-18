@@ -1,7 +1,7 @@
 <script lang="ts">
   import { KeyboardIcon, UndoIcon, WarnIcon } from "../lib/icons";
   import { comboOf, keysOf, SHORTCUTS, shortcuts, usable, type ShortcutId } from "../lib/shortcuts.svelte";
-  import Icon from "./Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
 
   /** The shortcut list of Settings: click a shortcut, then press the new combination. */
   let editing = $state<ShortcutId | null>(null);

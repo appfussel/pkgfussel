@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Icon from "../components/Icon.svelte";
+  import Icon from "uifussel/components/Icon.svelte";
   import { SearchIcon, WorkspacesIcon } from "../lib/icons";
   import { selectedInView } from "../lib/inView";
   import { useProject } from "../lib/project.svelte";

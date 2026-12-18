@@ -38,6 +38,9 @@ importers:
       svelte:
         specifier: ^5.60.2
         version: 5.61.1
+      uifussel:
+        specifier: github:appfussel/uifussel#v1.0.0
+        version: https://codeload.github.com/appfussel/uifussel/tar.gz/df554f4e6f92441c88e7b04720e3214587bf6157(@lucide/svelte@1.92.0(svelte@5.61.1))(@tauri-apps/api@2.13.0)(svelte@5.61.1)
     devDependencies:
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.3
@@ -527,6 +530,14 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
+  uifussel@https://codeload.github.com/appfussel/uifussel/tar.gz/df554f4e6f92441c88e7b04720e3214587bf6157:
+    resolution: {gitHosted: true, integrity: sha512-ppdFcC94HOq9zGWyDIo/US0qyVXYpmy5LpX//YXSxRECUkjSyboPXM4/AzVUzTxSCv6o5nzUzjwslFNWEy0RRg==, tarball: https://codeload.github.com/appfussel/uifussel/tar.gz/df554f4e6f92441c88e7b04720e3214587bf6157}
+    version: 1.0.0
+    peerDependencies:
+      '@lucide/svelte': ^1.87.0
+      '@tauri-apps/api': ^2
+      svelte: ^5.60.2
+
   vite@8.4.3:
     resolution: {integrity: sha512-mnTcDbQ162pSk9n/6RODI/jK0pz5CbqL23sIqwq6QUB3yseRLQZQX0lzrKP73vccwiE0aKCcI/WDQVX2dlp2Yg==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -931,6 +942,12 @@ snapshots:
       picomatch: 4.0.7
 
   typescript@6.0.3: {}
+
+  uifussel@https://codeload.github.com/appfussel/uifussel/tar.gz/df554f4e6f92441c88e7b04720e3214587bf6157(@lucide/svelte@1.92.0(svelte@5.61.1))(@tauri-apps/api@2.13.0)(svelte@5.61.1):
+    dependencies:
+      '@lucide/svelte': 1.92.0(svelte@5.61.1)
+      '@tauri-apps/api': 2.13.0
+      svelte: 5.61.1
 
   vite@8.4.3:
     dependencies:

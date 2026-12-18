@@ -6,26 +6,47 @@ import { ProjectState, setActiveProject } from "./project.svelte";
 export class ProjectTab {
   readonly key = nextKey++;
   state = $state<ProjectState | null>(null);
+  /** Shown as its icon only, in front of the other tabs. */
+  iconOnly = $state(false);
 }
 
 let nextKey = 1;
 
 const OPEN_KEY = "tabs.open";
 const ACTIVE_KEY = "tabs.active";
+const ICON_ONLY_KEY = "tabs.iconOnly";
 
 class Tabs {
   list = $state<ProjectTab[]>([new ProjectTab()]);
   active = $state<ProjectTab>(this.list[0]);
-  /** The settings page shows over the tabs; picking a tab hides it again. */
-  settings = $state(false);
+  /** A page over all tabs, the settings or the info; picking a tab hides it again. */
+  page = $state<"settings" | "info" | null>(null);
+
+  get settings() {
+    return this.page === "settings";
+  }
+  set settings(shown: boolean) {
+    if (shown) this.page = "settings";
+    else if (this.page === "settings") this.page = null;
+  }
+
+  get info() {
+    return this.page === "info";
+  }
+  set info(shown: boolean) {
+    if (shown) this.page = "info";
+    else if (this.page === "info") this.page = null;
+  }
 
   /** Opens the projects of the last session again, in their tabs. */
   async restore() {
     let roots: string[] = [];
     let index = 0;
+    let iconOnly: string[] = [];
     try {
       roots = JSON.parse(localStorage.getItem(OPEN_KEY) ?? "[]");
       index = Number(localStorage.getItem(ACTIVE_KEY) ?? 0);
+      iconOnly = JSON.parse(localStorage.getItem(ICON_ONLY_KEY) ?? "[]");
     } catch {
       // Start with an empty tab.
     }
@@ -33,6 +54,7 @@ class Tabs {
     const opened = (await Promise.all(roots.map((r) => api.openProject(r).catch(() => null)))).filter((o): o is OpenedProject => !!o);
     if (opened.length === 0) return;
     const restored = opened.map((o) => this.#tabFor(o));
+    for (const tab of restored) tab.iconOnly = iconOnly.includes(tab.state!.root);
     this.list = restored;
     this.active = restored[Math.min(Math.max(index, 0), restored.length - 1)];
     this.#activated();
@@ -50,7 +72,7 @@ class Tabs {
       this.select(existing);
     } else if (tab === "new") {
       const created = this.#tabFor(opened);
-      const at = this.list.indexOf(this.active) + 1;
+      const at = Math.max(this.list.indexOf(this.active) + 1, this.#iconOnlyCount());
       this.list = [...this.list.slice(0, at), created, ...this.list.slice(at)];
       this.select(created);
     } else {
@@ -84,9 +106,24 @@ class Tabs {
   }
 
   select(tab: ProjectTab) {
-    this.settings = false;
+    this.page = null;
     this.active = tab;
     this.#activated();
+  }
+
+  /** Puts `tab` at index `to`; tabs shown as icon only stay in front of the others. */
+  move(tab: ProjectTab, to: number) {
+    const rest = this.list.filter((t) => t !== tab);
+    const front = rest.filter((t) => t.iconOnly).length;
+    const at = tab.iconOnly ? Math.min(to, front) : Math.max(to, front);
+    this.list = [...rest.slice(0, at), tab, ...rest.slice(at)];
+    this.#store();
+  }
+
+  /** Shows `tab` as its icon only, last of the icon tabs, or with its name again, first of the others. */
+  setIconOnly(tab: ProjectTab, iconOnly: boolean) {
+    tab.iconOnly = iconOnly;
+    this.move(tab, this.#iconOnlyCount() - (iconOnly ? 1 : 0));
   }
 
   /** The tab `step` places to the right of the shown one, wrapping around. */
@@ -102,11 +139,20 @@ class Tabs {
     return tab;
   }
 
+  #iconOnlyCount() {
+    return this.list.filter((t) => t.iconOnly).length;
+  }
+
   #activated() {
     setActiveProject(this.active.state);
+    this.#store();
+  }
+
+  #store() {
     const open = this.list.filter((t) => t.state);
     localStorage.setItem(OPEN_KEY, JSON.stringify(open.map((t) => t.state!.root)));
     localStorage.setItem(ACTIVE_KEY, String(Math.max(open.indexOf(this.active), 0)));
+    localStorage.setItem(ICON_ONLY_KEY, JSON.stringify(open.filter((t) => t.iconOnly).map((t) => t.state!.root)));
   }
 }
 

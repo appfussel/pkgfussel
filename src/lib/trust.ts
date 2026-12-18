@@ -1,7 +1,7 @@
 import TrustDialog from "../dialogs/TrustDialog.svelte";
 import { api } from "./api";
 import { app } from "./app.svelte";
-import { dialogs } from "./dialogs.svelte";
+import { dialogs } from "uifussel/lib/dialogs.svelte";
 import type { ProjectState } from "./project.svelte";
 import { tabs } from "./tabs.svelte";
 

@@ -54,7 +54,6 @@ export class ProjectState {
   stale = $state(false);
   /** Why the registry check failed as a whole. */
   checkError = $state<string | null>(null);
-  showConsole = $state(false);
   view = $state<ProjectView>("packages");
   /** Set when a config file was changed in the project settings. */
   configChanged = false;
@@ -243,7 +242,14 @@ export class ProjectState {
   };
 
   /** Shows `view`; the sizes are measured the first time. */
+  /** The view the project settings were opened from, to go back to. */
+  #beforeSettings: ProjectView = "packages";
+
+  /** Opens the project settings, or goes back to the view they were opened from. */
+  toggleSettings = () => this.show(this.view === "settings" ? this.#beforeSettings : "settings");
+
   show = (view: ProjectView) => {
+    if (view === "settings" && this.view !== "settings") this.#beforeSettings = this.view;
     // A changed config file can change the registry or the workspaces: read again on the way out.
     if (this.view === "settings" && view !== "settings" && this.configChanged) {
       this.configChanged = false;

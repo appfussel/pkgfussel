@@ -217,10 +217,12 @@ export type EcosystemInfo = {
 	hasWorkspaces: boolean,
 };
 
-/**  A kind of project the app knows; one implementation of [`crate::Ecosystem`] each. */
+/**  A kind of project the app knows; one implementation of [`crate::Ecosystem`] each, Kotlin sharing Java's. */
 export type EcosystemKind = "node" | "rust" | "php" | 
-/**  Java and the other JVM languages, built with Maven. */
-"java";
+/**  Java and the other JVM languages, built with Maven or Gradle. */
+"java" | 
+/**  A JVM project that uses Kotlin; built and handled like [`EcosystemKind::Java`]. */
+"kotlin";
 
 export type ErrorKind = "notFound" | "invalid" | "unsupported" | 
 /**  A registry or other service could not be reached or refused the request. */
